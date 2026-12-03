@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Contact | PageAudit Lab</title>
+<link rel="stylesheet" href="style.css">
+<!-- Google Tag Manager: vervang GTM-XXXXXXX door je eigen ID -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-NRCH6ZNM');</script>
+<!-- End Google Tag Manager -->
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NRCH6ZNM"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<nav><a href="index.html">Home</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
+<h1>Testaanvraag</h1>
+<p class="note">Testformulier. Er wordt niets verstuurd, enkel een meet-event.</p>
+<form id="lead-form">
+  <input id="fn" placeholder="Voornaam" required>
+  <input id="ln" placeholder="Achternaam" required>
+  <input id="email" type="email" placeholder="E-mail" required>
+  <input id="tel" type="tel" placeholder="0470 12 34 56">
+  <button type="submit">Offerte aanvragen</button>
+</form>
+<script>
+function toE164(raw) {
+  var t = raw.replace(/[^\d+]/g, '');
+  if (t.indexOf('00') === 0) return '+' + t.slice(2);
+  if (t.indexOf('0') === 0) return '+32' + t.slice(1);
+  return t;
+}
+document.getElementById('lead-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  window.dataLayer = window.dataLayer || [];
+  dataLayer.push({
+    event: 'generate_lead',
+    lead_id: 'L-' + Date.now(),
+    value: 50,
+    currency: 'EUR',
+    user_data: {
+      email: document.getElementById('email').value.trim().toLowerCase(),
+      phone_number: toE164(document.getElementById('tel').value),
+      address: {
+        first_name: document.getElementById('fn').value.trim().toLowerCase(),
+        last_name: document.getElementById('ln').value.trim().toLowerCase(),
+        country: 'BE'
+      }
+    }
+  });
+  setTimeout(function () { window.location.href = 'bedankt.html'; }, 600);
+});
+</script>
+<footer><a href="privacy.html">Privacy</a> &middot; <a href="#" onclick="return false;" id="cookie-settings">Cookie-instellingen</a></footer>
+</body>
+</html>
