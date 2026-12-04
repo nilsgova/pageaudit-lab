@@ -28,5 +28,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p><b>Uw keuze wijzigen:</b> via de link "Cookie-instellingen" onderaan elke pagina. Uw keuze wordt 6 maanden bewaard.</p>
 <p><b>Uw rechten:</b> inzage, verbetering, wissing, beperking en bezwaar via nils@pageaudit.be. Klacht kan bij de Gegevensbeschermingsautoriteit, <a href="https://www.gegevensbeschermingsautoriteit.be">www.gegevensbeschermingsautoriteit.be</a>.</p>
 <footer><a href="privacy.html">Privacy</a> &middot; <a href="#" onclick="return false;" id="cookie-settings">Cookie-instellingen</a></footer>
+<div id="cookie-banner">
+  <p>Deze testsite gebruikt analytische cookies.</p>
+  <button id="consent-accept-all">Alles accepteren</button>
+  <button id="consent-reject-all">Alles weigeren</button>
+</div>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  var banner = document.getElementById('cookie-banner');
+  document.getElementById('consent-accept-all').addEventListener('click', function () {
+    window.dataLayer.push({'event': 'consent_accept_all'});
+    banner.style.display = 'none';
+  });
+  document.getElementById('consent-reject-all').addEventListener('click', function () {
+    window.dataLayer.push({'event': 'consent_reject_all'});
+    banner.style.display = 'none';
+  });
+</script>
 </body>
 </html>
